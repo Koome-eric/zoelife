@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --color-pine: #0b3d2e;      /* primary dark green */
+  --color-pine-deep: #072a20; /* deeper shade for gradients */
+  --color-zest: #3fa34d;      /* brand accent green */
+  --color-zest-light: #6fc27d;
+  --color-ink: #0e1a2b;       /* near-black navy for text */
+  --color-mist: #f5f7f2;      /* warm sage-tinted background */
+  --color-mist-deep: #eaefe4;
+  --color-aqua: #1c7c74;      /* teal secondary accent */
+  --color-sun: #f2b705;       /* warm highlight, used sparingly */
+  --color-paper: #ffffff;
+
+  --background: var(--color-mist);
+  --foreground: var(--color-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pine: var(--color-pine);
+  --color-pine-deep: var(--color-pine-deep);
+  --color-zest: var(--color-zest);
+  --color-zest-light: var(--color-zest-light);
+  --color-ink: var(--color-ink);
+  --color-mist: var(--color-mist);
+  --color-mist-deep: var(--color-mist-deep);
+  --color-aqua: var(--color-aqua);
+  --color-sun: var(--color-sun);
+  --color-paper: var(--color-paper);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-zest);
+  color: white;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* subtle grain texture overlay for the "before" (dusty) hero state */
+.grime-texture {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(120, 108, 76, 0.25) 0, transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(90, 82, 60, 0.2) 0, transparent 40%),
+    radial-gradient(circle at 45% 80%, rgba(100, 92, 66, 0.18) 0, transparent 35%);
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-zest);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
