@@ -32,14 +32,14 @@ export default function ProductCard({
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.45, delay: (index % 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -6 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-pine/10 bg-paper shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-pine/15"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-pine/10 bg-paper shadow-[0_12px_30px_rgba(11,61,46,0.08)] transition-all duration-300 hover:border-zest/30 hover:shadow-[0_20px_42px_rgba(11,61,46,0.12)]"
     >
       <div
-        className="relative aspect-square overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${colors.from}22, ${colors.to}33)` }}
+        className="relative aspect-[1.02] overflow-hidden"
+        style={{ background: `linear-gradient(135deg, ${colors.from}20, ${colors.to}2d)` }}
       >
         {!imgError && product.imageUrl ? (
           <>
@@ -47,7 +47,7 @@ export default function ProductCard({
               src={product.imageUrl}
               alt={product.name}
               fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              sizes="(max-width: 480px) 92vw, (max-width: 768px) 45vw, (max-width: 1200px) 30vw, 22vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               onError={() => setImgError(true)}
             />
@@ -84,22 +84,22 @@ export default function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         {product.brand && (
-          <span className="font-mono text-[11px] uppercase tracking-wider text-aqua">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-aqua sm:text-[11px]">
             {product.brand}
           </span>
         )}
-        <h3 className="mt-1 font-display text-base font-semibold leading-snug text-ink">
+        <h3 className="mt-1 font-display text-base font-semibold leading-snug text-ink sm:text-[1.05rem]">
           {product.name}
         </h3>
-        {product.size && <p className="mt-0.5 text-xs text-ink/50">{product.size}</p>}
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/60">
+        {product.size && <p className="mt-0.5 text-[11px] text-ink/50 sm:text-xs">{product.size}</p>}
+        <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/60 sm:text-sm">
           {product.description}
         </p>
 
-        <div className="mt-4 flex items-center justify-between">
-          <span className="font-display text-lg font-semibold text-pine">
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <span className="font-display text-lg font-semibold text-pine sm:text-xl">
             {formatKES(product.price)}
           </span>
           <motion.a
@@ -107,7 +107,7 @@ export default function ProductCard({
             href={buildWhatsAppLink(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-xs font-semibold text-pine transition-colors hover:bg-zest hover:text-white"
+            className="focus-ring flex items-center gap-1.5 rounded-full bg-mist px-3 py-2 text-[11px] font-semibold text-pine transition-colors hover:bg-zest hover:text-white sm:px-3.5 sm:text-xs"
           >
             <MessageCircle size={13} /> Order
           </motion.a>

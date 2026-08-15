@@ -34,15 +34,15 @@ export default function ProductsClient({
   }, [products, activeCategory, query]);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-      <div className="mb-10 text-center">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-aqua">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-5 md:px-8 md:py-20">
+      <div className="mb-8 text-center sm:mb-10">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-aqua sm:text-xs">
           Full catalog
         </span>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-pine sm:text-4xl">
+        <h1 className="mt-3 font-display text-2xl font-semibold text-pine sm:text-3xl lg:text-4xl">
           Our cleaning products
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-ink/60">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-ink/60 sm:text-base">
           Every product is available for order via WhatsApp — tap &ldquo;Order&rdquo;
           on any item and we&apos;ll confirm price and delivery.
         </p>
@@ -109,7 +109,7 @@ export default function ProductsClient({
           <p className="mt-1 text-sm text-ink/40">Try a different term or category.</p>
         </motion.div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {filtered.map((p, i) => (
             <ProductCard key={p.id} product={p} categorySlug={p.category.slug} index={i} />
           ))}

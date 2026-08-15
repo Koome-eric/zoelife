@@ -40,16 +40,16 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-5 md:px-8 md:py-4">
         <Link
           href="/"
-          className="focus-ring flex items-center gap-2 group"
+          className="focus-ring group flex items-center gap-2"
           aria-label="Zoelife Enterprises home"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-pine text-zest-light transition-transform group-hover:rotate-12">
             <Leaf size={18} strokeWidth={2.5} />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight text-pine">
+          <span className="font-display text-base font-semibold tracking-tight text-pine sm:text-lg">
             Zoelife <span className="text-zest">Enterprises</span>
           </span>
         </Link>
