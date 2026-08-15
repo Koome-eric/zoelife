@@ -1,4 +1,4 @@
-# Zoelife Enterprises — Website
+# Zoelife Enterprises — Web Application
 
 A premium, animated marketing site + booking platform for Zoelife
 Enterprises: product catalog (manufactured cleaning products) and a
